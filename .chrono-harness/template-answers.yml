@@ -43,7 +43,7 @@ portable_guides: false
 project_guide: ''
 publisher_workflow: Release
 release_plan: {}
-repository: "the-omega-institute/lean4human-prover-template"
+repository: "lean4human/L4H-20261209-171735-1BF8-Closed-form-and-six-term-recurrence-for-the-middle-coefficient"
 required_check: Check
 roadmap_actions_lock: false
 strict_host_adapters: {}
