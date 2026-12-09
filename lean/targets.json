@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171735-1BF8-Closed-form-and-six-term-recurrence-for-the-middle-coefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For integers $0\\le k\\le n$ let $T(n,k)=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom nk-4$ (OEIS A027170), let $g_n(x)=\\sum_{k=0}^n T(n,k)x^k$ and $a_n=[x^n]\\,g_n(x)^2$ (A027182). Then for every $n\\ge0$, $a_n=4\\binom{2n+4}{n+2}+4\\binom{2n+2}{n+1}+\\binom{2n}{n}-72\\cdot2^n+16n+40$, and for every $n\\ge6$, $0=2(n+2)a_n-(17n+23)a_{n-1}+(47n+36)a_{n-2}-2(22n+17)a_{n-3}+4(20-n)a_{n-4}+8(2n-9)a_{n-5}+24(12n-47)$.",
+          "title": "Closed form and six-term recurrence for the middle coefficient of the squared row polynomial of A027170",
+          "value": "OEIS A027182 records the middle coefficient of the square of each row polynomial of Kimberling's triangle A027170. R. J. Mathar conjectured a six-term polynomial-coefficient recurrence for it; the explicit closed form in central binomial coefficients settles the conjecture and describes the sequence completely.\n\nRow symmetry $T(n,k)=T(n,n-k)$ reduces the convolution to five binomial sums, which Vandermonde's convolution evaluates, giving the closed form. The central binomial recurrence $(m+1)c_{m+1}=2(2m+1)c_m$ and a shifted second-order recurrence then yield the six-term recurrence."
+        },
+        "zh": {
+          "statement": "对整数 $0\\le k\\le n$,令 $T(n,k)=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom nk-4$(OEIS A027170),$g_n(x)=\\sum_{k=0}^n T(n,k)x^k$,$a_n=[x^n]\\,g_n(x)^2$(A027182)。则对所有 $n\\ge0$,$a_n=4\\binom{2n+4}{n+2}+4\\binom{2n+2}{n+1}+\\binom{2n}{n}-72\\cdot2^n+16n+40$;且对所有 $n\\ge6$,$0=2(n+2)a_n-(17n+23)a_{n-1}+(47n+36)a_{n-2}-2(22n+17)a_{n-3}+4(20-n)a_{n-4}+8(2n-9)a_{n-5}+24(12n-47)$。",
+          "title": "A027170 行多项式平方的中间系数的闭式与六项递推",
+          "value": "OEIS A027182 记录 Kimberling 三角形 A027170 各行多项式平方的中间系数。R. J. Mathar 猜想它满足一个六项、多项式系数的递推;以中心二项式系数表示的显式闭式解决了该猜想,并完整刻画了这一序列。\n\n利用行对称性 $T(n,k)=T(n,n-k)$,把卷积化为五个二项式和,再由 Vandermonde 卷积求值,得到闭式。随后借助中心二项式递推 $(m+1)c_{m+1}=2(2m+1)c_m$ 及一个平移的二阶递推,得到六项递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 2326..2418 sha256 797bad4dda4cb4cb48f1a8c3ba5469df5683f138ec042a27f93ac62b5188a7fb; quote_2: bytes 2592..2979 sha256 c126bff2a3803eb30fe6aabdacbe4e368adbc94753fc3fed6352660f12d0b60b",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\", \"orcid\": \"0009-0008-4944-977X\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\", \"orcid\": \"0009-0005-2414-7968\"}], \"concept_doi\": \"10.5281/zenodo.23884889\", \"current_version\": 4, \"doi\": \"10.5281/zenodo.23884890\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 16405, \"sha256\": \"a36826a45523cdafc39b1f2055e51130f9e6af99908175fa1fb01569ec53e0cf\", \"url\": \"/api/v1/collected-papers/mathar-a027182-closed-form/files/source?version=4\"}, \"work\": \"mathar-a027182-closed-form\"}",
+        "revision": "d54eebb75f520d94a8fca1518be2df92b020ce57",
+        "sha256": "997736c15b43767b71ce9e2fb869217dd627e263881f48ffebe9b979834ff44b"
+      },
+      "state": "preparing",
+      "target_digest": "9f0d89a64a8d12611cdc1105cdd5c1026c0ca85e876e92f6d1d36fe7a6dc74ea"
+    }
+  }
 }
