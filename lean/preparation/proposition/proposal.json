@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $0\\le k\\le n$ let $T(n,k)=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom nk-4$ (OEIS A027170), let $g_n(x)=\\sum_{k=0}^n T(n,k)x^k$ and $a_n=[x^n]\\,g_n(x)^2$ (A027182). Then for every $n\\ge0$, $a_n=4\\binom{2n+4}{n+2}+4\\binom{2n+2}{n+1}+\\binom{2n}{n}-72\\cdot2^n+16n+40$, and for every $n\\ge6$, $0=2(n+2)a_n-(17n+23)a_{n-1}+(47n+36)a_{n-2}-2(22n+17)a_{n-3}+4(20-n)a_{n-4}+8(2n-9)a_{n-5}+24(12n-47)$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source (note.tex): t(n,k) = C(n+2,k+1)+C(n+1,k)+C(n+1,k+1)+C(n,k),\n-- T(n,k) = t(n,k) - t(0,0) + 1 = t(n,k) - 4  (A027170), used for 0 ≤ k ≤ n.\ndef A027170T (n k : ℕ) : ℤ :=\n  ((Nat.choose (n + 2) (k + 1) : ℤ) + (Nat.choose (n + 1) k : ℤ)\n    + (Nat.choose (n + 1) (k + 1) : ℤ) + (Nat.choose n k : ℤ)) - 4\n\n-- Source: g_n(x) = ∑_{k=0}^n T(n,k) x^k.\nnoncomputable def A027170rowPoly (n : ℕ) : Polynomial ℤ :=\n  ∑ k ∈ Finset.range (n + 1), Polynomial.C (A027170T n k) * Polynomial.X ^ k\n\n-- Source: a_n = [x^n] g_n(x)^2  (A027182, extended by a_0 = 1).\nnoncomputable def A027182a (n : ℕ) : ℤ :=\n  ((A027170rowPoly n) ^ 2).coeff n\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ,\n    A027182a n = 4 * (Nat.choose (2 * n + 4) (n + 2) : ℤ)\n      + 4 * (Nat.choose (2 * n + 2) (n + 1) : ℤ) + (Nat.choose (2 * n) n : ℤ)\n      - 72 * 2 ^ n + 16 * (n : ℤ) + 40) ∧\n  (∀ n : ℕ, 6 ≤ n →\n    0 = 2 * ((n : ℤ) + 2) * A027182a n\n      - (17 * (n : ℤ) + 23) * A027182a (n - 1)\n      + (47 * (n : ℤ) + 36) * A027182a (n - 2)\n      - 2 * (22 * (n : ℤ) + 17) * A027182a (n - 3)\n      + 4 * (20 - (n : ℤ)) * A027182a (n - 4)\n      + 8 * (2 * (n : ℤ) - 9) * A027182a (n - 5)\n      + 24 * (12 * (n : ℤ) - 47))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d54eebb75f520d94a8fca1518be2df92b020ce57",
+  "reading": {
+    "en": {
+      "contribution": "Row symmetry $T(n,k)=T(n,n-k)$ reduces the convolution to five binomial sums, which Vandermonde's convolution evaluates, giving the closed form. The central binomial recurrence $(m+1)c_{m+1}=2(2m+1)c_m$ and a shifted second-order recurrence then yield the six-term recurrence.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The recurrence was conjectured by R. J. Mathar (OEIS A027182, 6 May 2026); the triangle A027170 is due to C. Kimberling.",
+      "motivation": "OEIS A027182 records the middle coefficient of the square of each row polynomial of Kimberling's triangle A027170. R. J. Mathar conjectured a six-term polynomial-coefficient recurrence for it; the explicit closed form in central binomial coefficients settles the conjecture and describes the sequence completely.",
+      "statement": "For integers $0\\le k\\le n$ let $T(n,k)=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom nk-4$ (OEIS A027170), let $g_n(x)=\\sum_{k=0}^n T(n,k)x^k$ and $a_n=[x^n]\\,g_n(x)^2$ (A027182). Then for every $n\\ge0$, $a_n=4\\binom{2n+4}{n+2}+4\\binom{2n+2}{n+1}+\\binom{2n}{n}-72\\cdot2^n+16n+40$, and for every $n\\ge6$, $0=2(n+2)a_n-(17n+23)a_{n-1}+(47n+36)a_{n-2}-2(22n+17)a_{n-3}+4(20-n)a_{n-4}+8(2n-9)a_{n-5}+24(12n-47)$.",
+      "title": "Closed form and six-term recurrence for the middle coefficient of the squared row polynomial of A027170"
+    },
+    "zh": {
+      "contribution": "利用行对称性 $T(n,k)=T(n,n-k)$,把卷积化为五个二项式和,再由 Vandermonde 卷积求值,得到闭式。随后借助中心二项式递推 $(m+1)c_{m+1}=2(2m+1)c_m$ 及一个平移的二阶递推,得到六项递推。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。该递推由 R. J. Mathar 猜想(OEIS A027182,2026 年 5 月 6 日);三角形 A027170 来自 C. Kimberling。",
+      "motivation": "OEIS A027182 记录 Kimberling 三角形 A027170 各行多项式平方的中间系数。R. J. Mathar 猜想它满足一个六项、多项式系数的递推;以中心二项式系数表示的显式闭式解决了该猜想,并完整刻画了这一序列。",
+      "statement": "对整数 $0\\le k\\le n$,令 $T(n,k)=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom nk-4$(OEIS A027170),$g_n(x)=\\sum_{k=0}^n T(n,k)x^k$,$a_n=[x^n]\\,g_n(x)^2$(A027182)。则对所有 $n\\ge0$,$a_n=4\\binom{2n+4}{n+2}+4\\binom{2n+2}{n+1}+\\binom{2n}{n}-72\\cdot2^n+16n+40$;且对所有 $n\\ge6$,$0=2(n+2)a_n-(17n+23)a_{n-1}+(47n+36)a_{n-2}-2(22n+17)a_{n-3}+4(20-n)a_{n-4}+8(2n-9)a_{n-5}+24(12n-47)$。",
+      "title": "A027170 行多项式平方的中间系数的闭式与六项递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171735-1BF8-Closed-form-and-six-term-recurrence-for-the-middle-coefficient",
+  "review_scope": {
+    "boundary_cases": "Closed form includes $n=0$ ($a_0=1$). The recurrence is stated for $n\\ge6$ (the paper remarks it also holds at $n=5$ with $a_0=1$, but the target keeps the stated range $n\\ge6$).",
+    "correspondence": {
+      "conclusion": "(i) $a_n=4\\binom{2n+4}{n+2}+4\\binom{2n+2}{n+1}+\\binom{2n}{n}-72\\cdot2^n+16n+40$. (ii) $0=2(n+2)a_n-(17n+23)a_{n-1}+(47n+36)a_{n-2}-2(22n+17)a_{n-3}+4(20-n)a_{n-4}+8(2n-9)a_{n-5}+24(12n-47)$.",
+      "correspondence": "`A027170T n k` is exactly t(n,k)-4 with the four binomials of note.tex l.45-46, `A027170rowPoly n = ∑_{k<n+1} C(T n k) X^k` is g_n, and `A027182a n = (g_n^2).coeff n` is the source's [x^n]g_n(x)^2 defined from the triangle, not from the closed form. The closed form is transcribed term-by-term in ℤ for all n:ℕ (including n=0), and the recurrence is quantified over `6 ≤ n`, so the ℕ subtractions n-1,…,n-5 are exact and every coefficient 2(n+2), -(17n+23), 47n+36, -2(22n+17), 4(20-n), 8(2n-9), 24(12n-47) is computed in ℤ, matching eq:rec exactly; the conjunction mirrors the two-part theorem.",
+      "definitions": "For integers $n\\ge0$, $0\\le k\\le n$: $t(n,k)=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom nk$ and $T(n,k)=t(n,k)-t(0,0)+1=t(n,k)-4$ (A027170). Row polynomial $g_n(x)=\\sum_{k=0}^n T(n,k)x^k$, and $a_n=[x^n]g_n(x)^2$ (A027182, with the extension $a_0=1$).",
+      "hypotheses": "None besides $n\\ge0$ for the closed form and $n\\ge6$ for the recurrence.",
+      "reviewer": "site-review-HwHDFDTXfJl54ZIHBtxjhK65yUAaEf7yj7ZxiSF1wXY",
+      "scope": "Original curated target direct-4606da4f04efad8cce39d4d9 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For integers $0\\le k\\le n$ let $T(n,k)=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom nk-4$ (OEIS A027170), let $g_n(x)=\\sum_{k=0}^n T(n,k)x^k$ and $a_n=[x^n]\\,g_n(x)^2$ (A027182). Then for every $n\\ge0$, $a_n=4\\binom{2n+4}{n+2}+4\\binom{2n+2}{n+1}+\\binom{2n}{n}-72\\cdot2^n+16n+40$, and for every $n\\ge6$, $0=2(n+2)a_n-(17n+23)a_{n-1}+(47n+36)a_{n-2}-2(22n+17)a_{n-3}+4(20-n)a_{n-4}+8(2n-9)a_{n-5}+24(12n-47)$."
+    },
+    "dependencies": "Pascal's identity, row symmetry $T(n,k)=T(n,n-k)$, Vandermonde's convolution, binomial theorem, the recurrence $(m+1)c_{m+1}=2(2m+1)c_m$ for central binomials.",
+    "domains": "$n$ ranges over nonnegative integers; values $a_n$ are integers; binomial coefficients are the usual ones on naturals.",
+    "nonvacuity": "Statements are universal over all naturals (resp. $n\\ge6$), so not vacuous; initial values $(a_0,\\dots,a_4)=(1,18,150,820,3726)$ match the OEIS terms.",
+    "preparer": "site-publication-d54eebb75f520d94a8fca1518be2df92b020ce57",
+    "reviewer": "site-review-HwHDFDTXfJl54ZIHBtxjhK65yUAaEf7yj7ZxiSF1wXY",
+    "source_sha256": "997736c15b43767b71ce9e2fb869217dd627e263881f48ffebe9b979834ff44b",
+    "target_digest": "9f0d89a64a8d12611cdc1105cdd5c1026c0ca85e876e92f6d1d36fe7a6dc74ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 2326..2418 sha256 797bad4dda4cb4cb48f1a8c3ba5469df5683f138ec042a27f93ac62b5188a7fb; quote_2: bytes 2592..2979 sha256 c126bff2a3803eb30fe6aabdacbe4e368adbc94753fc3fed6352660f12d0b60b",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\", \"orcid\": \"0009-0008-4944-977X\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\", \"orcid\": \"0009-0005-2414-7968\"}], \"concept_doi\": \"10.5281/zenodo.23884889\", \"current_version\": 4, \"doi\": \"10.5281/zenodo.23884890\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 16405, \"sha256\": \"a36826a45523cdafc39b1f2055e51130f9e6af99908175fa1fb01569ec53e0cf\", \"url\": \"/api/v1/collected-papers/mathar-a027182-closed-form/files/source?version=4\"}, \"work\": \"mathar-a027182-closed-form\"}",
+    "revision": "d54eebb75f520d94a8fca1518be2df92b020ce57",
+    "sha256": "997736c15b43767b71ce9e2fb869217dd627e263881f48ffebe9b979834ff44b"
+  },
+  "source_digest": "997736c15b43767b71ce9e2fb869217dd627e263881f48ffebe9b979834ff44b",
+  "sources": {
+    "README.md": {
+      "sha256": "997736c15b43767b71ce9e2fb869217dd627e263881f48ffebe9b979834ff44b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source (note.tex): t(n,k) = C(n+2,k+1)+C(n+1,k)+C(n+1,k+1)+C(n,k),\n-- T(n,k) = t(n,k) - t(0,0) + 1 = t(n,k) - 4  (A027170), used for 0 ≤ k ≤ n.\ndef A027170T (n k : ℕ) : ℤ :=\n  ((Nat.choose (n + 2) (k + 1) : ℤ) + (Nat.choose (n + 1) k : ℤ)\n    + (Nat.choose (n + 1) (k + 1) : ℤ) + (Nat.choose n k : ℤ)) - 4\n\n-- Source: g_n(x) = ∑_{k=0}^n T(n,k) x^k.\nnoncomputable def A027170rowPoly (n : ℕ) : Polynomial ℤ :=\n  ∑ k ∈ Finset.range (n + 1), Polynomial.C (A027170T n k) * Polynomial.X ^ k\n\n-- Source: a_n = [x^n] g_n(x)^2  (A027182, extended by a_0 = 1).\nnoncomputable def A027182a (n : ℕ) : ℤ :=\n  ((A027170rowPoly n) ^ 2).coeff n\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ,\n    A027182a n = 4 * (Nat.choose (2 * n + 4) (n + 2) : ℤ)\n      + 4 * (Nat.choose (2 * n + 2) (n + 1) : ℤ) + (Nat.choose (2 * n) n : ℤ)\n      - 72 * 2 ^ n + 16 * (n : ℤ) + 40) ∧\n  (∀ n : ℕ, 6 ≤ n →\n    0 = 2 * ((n : ℤ) + 2) * A027182a n\n      - (17 * (n : ℤ) + 23) * A027182a (n - 1)\n      + (47 * (n : ℤ) + 36) * A027182a (n - 2)\n      - 2 * (22 * (n : ℤ) + 17) * A027182a (n - 3)\n      + 4 * (20 - (n : ℤ)) * A027182a (n - 4)\n      + 8 * (2 * (n : ℤ) - 9) * A027182a (n - 5)\n      + 24 * (12 * (n : ℤ) - 47))\n",
+    "state": "preparing",
+    "target_digest": "9f0d89a64a8d12611cdc1105cdd5c1026c0ca85e876e92f6d1d36fe7a6dc74ea"
+  },
+  "target_id": "proposition"
+}
